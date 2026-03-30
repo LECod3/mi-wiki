@@ -1,4 +1,5 @@
 import Note from "../models/Note.js";
+import { sendEmail } from "../utils/nodemailer.js";
 
 export const getNotes = async (req, res) => {
   try {
@@ -14,6 +15,11 @@ export const createNotes = async (req, res) => {
     const { title, content, tags } = req.body;
     const newNote = new Note({ title, content, tags });
     const savedNote = await newNote.save();
+    await sendEmail(
+      process.env.EMAIL_ADDRESS,
+      "Wiki Alert!",
+      `The note "${title}" has been saved.`,
+    );
     res.status(201).json(savedNote);
   } catch (error) {
     res.status(400).json({ message: error.message });

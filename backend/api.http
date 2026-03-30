@@ -10,9 +10,9 @@ POST http://localhost:4000/notes
 Content-Type: application/json
 
 {
-  "title": "nota-test-2",
-  "content": "prueba-2",
-  "tags": ["prueba", "backend"]
+  "title": "nota-test-email-7",
+  "content": "prueba-email-7",
+  "tags": ["prueba", "backend", "email"]
 }
 
 ###
